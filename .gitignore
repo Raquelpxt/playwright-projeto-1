@@ -1,0 +1,15 @@
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+# Ficheiros pessoais e locais (nao enviar para o GitHub)
+cvs/
+debug.log
+.playwright-mcp/
+.agents/
+qa-api-testing-portfolio/
