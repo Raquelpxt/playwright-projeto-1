@@ -1,12 +1,29 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
+
+async function adicionarTarefa(page: Page, texto: string) {
+    const input = page.getByRole('textbox', { name: 'What needs to be done?' });
+    await input.fill(texto);
+    await input.press('Enter');
+}
+
+test.beforeEach(async ({ page }) => {
+    await page.goto('https://demo.playwright.dev/todomvc/#/');
+});
 
 test('deve adicionar duas tarefas e concluir uma', async ({ page }) => {
-    await page.goto('https://demo.playwright.dev/todomvc/#/');
-    await page.getByRole('textbox', { name: 'What needs to be done?' }).click();
-    await page.getByRole('textbox', { name: 'What needs to be done?' }).fill('Comprar leite');
-    await page.getByRole('textbox', { name: 'What needs to be done?' }).press('Enter');
-    await page.getByRole('textbox', { name: 'What needs to be done?' }).fill('Estudar Playwright');
-    await page.getByRole('textbox', { name: 'What needs to be done?' }).press('Enter');
+    await adicionarTarefa(page, 'Comprar leite');
+    await adicionarTarefa(page, 'Estudar Playwright');
     await page.getByRole('listitem').filter({ hasText: 'Comprar leite' }).getByLabel('Toggle Todo').check();
     await expect(page.getByText('1 item left')).toBeVisible();
+});
+
+test('deve filtrar apenas tarefas concluídas', async ({ page }) => {
+    await adicionarTarefa(page, 'Comprar leite');
+    await adicionarTarefa(page, 'Estudar Playwright');
+    await page.getByRole('listitem').filter({ hasText: 'Comprar leite' }).getByLabel('Toggle Todo').check();
+
+    await page.getByRole('link', { name: 'Completed' }).click();
+
+    await expect(page.getByText('Comprar leite')).toBeVisible();
+    await expect(page.getByText('Estudar Playwright')).not.toBeVisible();
 });
