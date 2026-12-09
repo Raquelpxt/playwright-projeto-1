@@ -27,3 +27,8 @@ test('deve filtrar apenas tarefas concluídas', async ({ page }) => {
     await expect(page.getByText('Comprar leite')).toBeVisible();
     await expect(page.getByText('Estudar Playwright')).not.toBeVisible();
 });
+
+test('teste com erro propositado para analisar falha na pipeline', async ({ page }) => {
+    await adicionarTarefa(page, 'Comprar leite');
+    await expect(page.getByText('99 items left')).toBeVisible();
+});
